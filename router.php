@@ -22,6 +22,13 @@ if (preg_match('#^/(pt/)?design-system/?$#', $path, $ds)) {
     exit;
 }
 
+if (preg_match('#^/(pt/artigos|articles)(?:/([a-z0-9-]+))?$#', $path, $am)) {
+    require_once __DIR__ . '/templates/partials/articles.php';
+    $lang = $am[1] === 'articles' ? 'en' : 'pt';
+    if (empty($am[2])) { require __DIR__ . '/templates/articles.php'; exit; }
+    if ($article = article_by_slug($am[2], $lang)) { require __DIR__ . '/templates/article.php'; exit; }
+}
+
 if (preg_match('#^/resume/?$#', $path)) {
     require __DIR__ . '/templates/resume.php';
     exit;
