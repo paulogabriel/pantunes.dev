@@ -1,6 +1,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paulo Antunes — Desenvolvedor Front-End Sênior · Acessibilidade Web (WCAG 2.2)</title>
+<title>Paulo Antunes — Desenvolvedor Front-End Sênior, Acessibilidade</title>
 <meta name="description" content="Desenvolvedor front-end sênior com foco em acessibilidade web (WCAG 2.2 AA, ADA, LBI). Drupal, WordPress, HTML, CSS, JavaScript. Remoto, de Porto Alegre.">
 <link rel="canonical" href="https://pantunes.dev/pt">
 <link rel="alternate" hreflang="en" href="https://pantunes.dev/">
@@ -8,7 +8,7 @@
 <link rel="alternate" hreflang="x-default" href="https://pantunes.dev/">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Paulo Antunes">
-<meta property="og:title" content="Paulo Antunes — Desenvolvedor Front-End Sênior · Acessibilidade Web (WCAG 2.2)">
+<meta property="og:title" content="Paulo Antunes — Desenvolvedor Front-End Sênior, Acessibilidade">
 <meta property="og:description" content="Desenvolvedor front-end sênior com foco em acessibilidade web (WCAG 2.2 AA, ADA, LBI). Drupal, WordPress, HTML, CSS, JavaScript. Remoto, de Porto Alegre.">
 <meta property="og:url" content="https://pantunes.dev/pt">
 <meta property="og:locale" content="pt_BR">
@@ -20,7 +20,7 @@
 <meta property="profile:first_name" content="Paulo">
 <meta property="profile:last_name" content="Antunes">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Paulo Antunes — Desenvolvedor Front-End Sênior · Acessibilidade Web (WCAG 2.2)">
+<meta name="twitter:title" content="Paulo Antunes — Desenvolvedor Front-End Sênior, Acessibilidade">
 <meta name="twitter:description" content="Desenvolvedor front-end sênior com foco em acessibilidade web (WCAG 2.2 AA, ADA, LBI). Drupal, WordPress, HTML, CSS, JavaScript. Remoto, de Porto Alegre.">
 <meta name="twitter:image" content="https://pantunes.dev/img/og-image.png">
 <meta name="twitter:image:alt" content="Paulo Antunes — Desenvolvedor Front-End Sênior, Acessibilidade Web (WCAG 2.2 AA)">
@@ -50,7 +50,7 @@
       "@type": "ProfilePage",
       "@id": "https://pantunes.dev/pt#profilepage",
       "url": "https://pantunes.dev/pt",
-      "name": "Paulo Antunes — Desenvolvedor Front-End Sênior · Acessibilidade Web (WCAG 2.2)",
+      "name": "Paulo Antunes — Desenvolvedor Front-End Sênior, Acessibilidade",
       "inLanguage": "pt-BR",
       "isPartOf": { "@id": "https://pantunes.dev/#website" },
       "mainEntity": { "@id": "https://pantunes.dev/#person" }

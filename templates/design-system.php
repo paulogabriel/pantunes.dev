@@ -59,8 +59,8 @@ $toc = [
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><?= $L('Design System — Paulo Antunes', 'Design System — Paulo Antunes') ?></title>
-<meta name="description" content="<?= $e($L('The tokens, type, components and accessibility decisions behind pantunes.dev, rendered with the live site CSS.', 'Os tokens, a tipografia, os componentes e as decisões de acessibilidade do pantunes.dev, renderizados com o CSS real do site.')) ?>">
+<title><?= $L('Accessible Design System & Contrast Matrix — Paulo Antunes', 'Design System Acessível e Matriz de Contraste — Paulo Antunes') ?></title>
+<meta name="description" content="<?= $e($L('The tokens, type, components and accessibility decisions behind pantunes.dev, with a WCAG contrast matrix computed from the SCSS at build time.', 'Os tokens, a tipografia, os componentes e as decisões de acessibilidade do pantunes.dev, renderizados com o CSS real do site.')) ?>">
 <link rel="canonical" href="https://pantunes.dev<?= $L('/design-system', '/pt/design-system') ?>">
 <link rel="alternate" hreflang="en" href="https://pantunes.dev/design-system">
 <link rel="alternate" hreflang="pt-BR" href="https://pantunes.dev/pt/design-system">
@@ -79,7 +79,7 @@ $toc = [
 <header class="ds-header">
   <div class="ds-header-inner">
     <a href="<?= $home ?>" aria-label="<?= $e($L('Paulo Antunes — home', 'Paulo Antunes — início')) ?>">
-      <img src="/img/paulo-antunes-white.svg" alt="Paulo Antunes" height="32">
+      <img src="/img/paulo-antunes-white.svg" alt="Paulo Antunes" width="97" height="32">
     </a>
     <nav class="ds-header-links mono" aria-label="<?= $e($L('Design system', 'Design system')) ?>">
       <a href="<?= $home ?>">← <?= $L('back to site', 'voltar ao site') ?></a>

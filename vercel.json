@@ -2,8 +2,8 @@
   "installCommand": "dnf install -y php-cli && npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "public",
+  "trailingSlash": false,
   "rewrites": [
-    { "source": "/pt/", "destination": "/pt/index.html" },
     { "source": "/api/contato.php", "destination": "/api/contact" },
     { "source": "/api/mcp.php",     "destination": "/api/mcp" }
   ],

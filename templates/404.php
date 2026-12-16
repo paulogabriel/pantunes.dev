@@ -15,7 +15,7 @@
 <body class="nf">
 
 <main class="nf-main">
-  <a href="/" class="nf-logo"><img src="/img/paulo-antunes-white.svg" alt="Paulo Antunes — home" height="32"></a>
+  <a href="/" class="nf-logo"><img src="/img/paulo-antunes-white.svg" alt="Paulo Antunes — home" width="97" height="32"></a>
 
   <p class="nf-code mono" aria-hidden="true">404</p>
   <h1 class="nf-title">This page doesn’t exist.</h1>
