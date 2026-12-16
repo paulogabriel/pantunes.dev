@@ -18,7 +18,7 @@ return [
 <p>Someone asks an assistant like Claude to find a front-end developer who knows accessibility. The assistant can scrape my home page and guess, or it can read files and call tools made for it. I built the second path in two layers: plain files any agent can fetch, and an MCP server for clients that speak the protocol.</p>
 
 <h2>Plain files first</h2>
-<p>Most agents today only read URLs, so the files do most of the work:</p>
+<p>An agent that doesn't speak MCP can still fetch a URL, so the files do most of the work:</p>
 <ul>
   <li><a href="/llms.txt">llms.txt</a> is a Markdown summary: who I am, what I do, where I'm based, how to reach me.</li>
   <li><a href="/resume.json">resume.json</a> follows the JSON Resume format. The <a href="/resume">resume page</a> and the PDF are generated from the same file, so there's one source to update.</li>
@@ -65,10 +65,10 @@ return [
 <p>I wanted to know whether anyone uses it. Each call sends one event to Google Analytics through the Measurement Protocol: <code>mcp_initialize</code> with the client name when the client gives one, <code>mcp_tools_list</code>, and <code>mcp_tool</code> with the tool name and whether it worked. No IP, name or email goes out. Locally and on preview deploys, where the API secret isn't set, nothing is sent.</p>
 
 <h2>Where accessibility and agents meet</h2>
-<p>This overlapped with accessibility more than I expected. A screen reader and an agent both depend on structure: real headings, text instead of text inside images, links that say where they go. The resume page is semantic HTML, and the PDF is generated from it with tags, so a screen reader user and a parser get the same content in the same order. The <a href="/articles/color-tokens-contrast-check">design system work</a> came from the same place: rules written down where both people and tools can read them.</p>
+<p>This overlapped with accessibility more than I expected. A screen reader and an agent both depend on structure: real headings, text instead of text inside images, links that say where they go. The resume page is semantic HTML, and the PDF is generated from it with tags, so a screen reader user and a parser get the same content in the same order. The <a href="/articles/color-tokens-contrast-check">design system work</a> started from the same idea, writing rules down where people and tools can both read them.</p>
 
-<h2>Will recruiters use it?</h2>
-<p>I honestly don't know yet. Mostly it was a way to learn MCP by building something real and small. The plain files were the cheap part and probably help the most. The server was the fun part, and the email tool taught me the most, because a tool that acts in the world needs limits a read-only one doesn't.</p>
+<h2>What I got out of it</h2>
+<p>I honestly don't know yet whether recruiters will use it. Mostly it was a way to learn MCP by building something real and small. The plain files were the cheap part and probably help the most. The server was the fun part, and the email tool taught me the most, because it needed the origin check and rate limits that the four read-only tools never did.</p>
 <p class="article-credit">Thanks to Ruben Marcus for the idea. The server code is in the <a href="https://github.com/paulogabriel/pantunes.dev/blob/main/api/mcp.js">site's repository</a>, and <a href="/AGENTS.md">AGENTS.md</a> has the connection details.</p>
 HTML,
   ],
@@ -85,7 +85,7 @@ HTML,
 <p>Alguém pede para um assistente como o Claude encontrar um dev front-end que entenda de acessibilidade. O assistente pode raspar a minha home e adivinhar, ou pode ler arquivos e chamar ferramentas feitas para ele. Eu construí o segundo caminho em duas camadas: arquivos simples que qualquer agente consegue buscar, e um servidor MCP para os clientes que falam o protocolo.</p>
 
 <h2>Primeiro, arquivos simples</h2>
-<p>A maioria dos agentes hoje só lê URLs, então os arquivos fazem a maior parte do trabalho:</p>
+<p>Um agente que não fala MCP ainda consegue buscar uma URL, então os arquivos fazem a maior parte do trabalho:</p>
 <ul>
   <li>O <a href="/llms.txt">llms.txt</a> é um resumo em Markdown: quem eu sou, o que faço, onde moro e como me encontrar.</li>
   <li>O <a href="/resume.json">resume.json</a> segue o formato JSON Resume. A <a href="/resume">página do currículo</a> e o PDF são gerados a partir do mesmo arquivo, então só existe uma fonte para atualizar.</li>
@@ -132,10 +132,10 @@ HTML,
 <p>Eu queria saber se alguém usa. Cada chamada manda um evento para o Google Analytics pelo Measurement Protocol: <code>mcp_initialize</code> com o nome do cliente quando ele se identifica, <code>mcp_tools_list</code>, e <code>mcp_tool</code> com o nome da ferramenta e se deu certo. Nenhum IP, nome ou e-mail é enviado. Na minha máquina e nos deploys de preview, onde a chave da API não está configurada, nada é enviado.</p>
 
 <h2>Onde acessibilidade e agentes se encontram</h2>
-<p>Isso se cruzou com acessibilidade mais do que eu esperava. Um leitor de tela e um agente dependem de estrutura: títulos de verdade, texto em vez de texto dentro de imagem, links que dizem para onde levam. A página do currículo é HTML semântico, e o PDF é gerado a partir dela com marcação, então quem usa leitor de tela e um parser recebem o mesmo conteúdo na mesma ordem. O <a href="/pt/artigos/tokens-de-cor-e-contraste">trabalho no design system</a> veio do mesmo lugar: regras escritas onde pessoas e ferramentas conseguem ler.</p>
+<p>Isso se cruzou com acessibilidade mais do que eu esperava. Um leitor de tela e um agente dependem de estrutura: títulos de verdade, texto em vez de texto dentro de imagem, links que dizem para onde levam. A página do currículo é HTML semântico, e o PDF é gerado a partir dela com marcação, então quem usa leitor de tela e um parser recebem o mesmo conteúdo na mesma ordem. O <a href="/pt/artigos/tokens-de-cor-e-contraste">trabalho no design system</a> partiu da mesma ideia, de escrever as regras onde pessoas e ferramentas conseguem ler.</p>
 
-<h2>Recrutadores vão usar isso?</h2>
-<p>Sinceramente, ainda não sei. Foi principalmente um jeito de aprender MCP construindo algo real e pequeno. Os arquivos simples foram a parte barata e provavelmente são os que mais ajudam. O servidor foi a parte divertida, e a ferramenta de e-mail foi a que mais me ensinou, porque uma ferramenta que age no mundo precisa de limites que uma de leitura não precisa.</p>
+<h2>O que eu tirei disso</h2>
+<p>Sinceramente, ainda não sei se recrutadores vão usar. Foi principalmente um jeito de aprender MCP construindo algo real e pequeno. Os arquivos simples foram a parte barata e provavelmente são os que mais ajudam. O servidor foi a parte divertida, e a ferramenta de e-mail foi a que mais me ensinou, porque precisou da checagem de origem e dos limites por hora que as quatro ferramentas de leitura nunca precisaram.</p>
 <p class="article-credit">Obrigado ao Ruben Marcus pela ideia. O código do servidor está no <a href="https://github.com/paulogabriel/pantunes.dev/blob/main/api/mcp.js">repositório do site</a>, e o <a href="/AGENTS.md">AGENTS.md</a> (em inglês) tem os detalhes de conexão.</p>
 HTML,
   ],
