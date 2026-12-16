@@ -14,7 +14,7 @@ function articles_all(): array {
     $a = require $file;
     $all[$a['id']] = $a;
   }
-  uasort($all, fn($a, $b) => strcmp($b['published'], $a['published']));
+  uasort($all, fn($a, $b) => strcmp($b['published'], $a['published']) ?: strcmp($a['id'], $b['id']));
   return $all;
 }
 
