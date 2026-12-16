@@ -8,11 +8,11 @@
         </h2>
         <p class="contact-sub hg">// Tell me what you need solved — I get back fast.</p>
         <div class="contact-photos">
-          <img src="/img/footer-paulo1.webp" alt="" class="contact-photo" aria-hidden="true">
-          <img src="/img/footer-paulo2.webp" alt="" class="contact-photo" aria-hidden="true">
-          <img src="/img/footer-paulo3.webp" alt="" class="contact-photo" aria-hidden="true">
-          <img src="/img/footer-paulo4.webp" alt="" class="contact-photo" aria-hidden="true">
-          <img src="/img/footer-paulo5.webp" alt="" class="contact-photo" aria-hidden="true">
+          <img src="/img/footer-paulo1.webp" alt="" class="contact-photo" width="150" height="365" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="/img/footer-paulo2.webp" alt="" class="contact-photo" width="204" height="360" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="/img/footer-paulo3.webp" alt="" class="contact-photo" width="187" height="365" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="/img/footer-paulo4.webp" alt="" class="contact-photo" width="201" height="365" loading="lazy" decoding="async" aria-hidden="true">
+          <img src="/img/footer-paulo5.webp" alt="" class="contact-photo" width="176" height="365" loading="lazy" decoding="async" aria-hidden="true">
         </div>
       </div>
 

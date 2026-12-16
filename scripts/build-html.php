@@ -62,7 +62,15 @@ foreach ($assets as $dir) {
     echo "✓ public/$dir/\n";
 }
 
-$files = ['favicon.ico', 'site.webmanifest', 'robots.txt', 'sitemap.xml', 'llms.txt', 'resume.json', 'resume.pdf', 'AGENTS.md'];
+// Sitemap: stamp <lastmod> with the date of the last commit (build date as fallback)
+$lastmod = trim((string) @shell_exec('git -C ' . escapeshellarg($root) . ' log -1 --format=%cs 2>/dev/null'));
+if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $lastmod)) $lastmod = date('Y-m-d');
+file_put_contents($outDir . '/sitemap.xml', preg_replace(
+    '#<lastmod>[^<]*</lastmod>#', "<lastmod>$lastmod</lastmod>", file_get_contents("$root/sitemap.xml")
+));
+echo "✓ public/sitemap.xml (lastmod $lastmod)\n";
+
+$files = ['favicon.ico', 'site.webmanifest', 'robots.txt', 'llms.txt', 'resume.json', 'resume.pdf', 'AGENTS.md'];
 foreach ($files as $file) {
     if (file_exists("$root/$file")) {
         copy("$root/$file", "$outDir/$file");

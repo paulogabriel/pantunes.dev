@@ -17,7 +17,7 @@ $profiles = array_filter($b['profiles'] ?? [], fn($p) => in_array($p['network'],
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><?= $e($b['name']) ?> — Resume · Senior Front-End Developer, Web Accessibility</title>
+<title><?= $e($b['name']) ?> — Resume · Front-End Developer, Accessibility</title>
 <meta name="description" content="Resume of Paulo Antunes, senior front-end developer focused on web accessibility (WCAG 2.2 AA, ADA). Drupal, WordPress, HTML, CSS, JS. Remote from Brazil.">
 <link rel="canonical" href="https://pantunes.dev/resume">
 <meta property="og:type" content="profile">

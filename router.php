@@ -3,6 +3,12 @@ $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $file = __DIR__ . $path;
 if (is_file($file)) return false;
 
+// Mirror vercel.json "trailingSlash": false — /pt/ → /pt
+if ($path !== '/' && str_ends_with($path, '/')) {
+    header('Location: ' . rtrim($path, '/'), true, 308);
+    exit;
+}
+
 // Vercel internal routes (e.g. Web Analytics) only exist in production
 if (str_starts_with($path, '/_vercel/')) { http_response_code(404); exit; }
 

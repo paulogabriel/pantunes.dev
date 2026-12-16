@@ -3,7 +3,7 @@
   <div class="site-nav">
     <div class="site-nav-inner">
       <a href="/" aria-label="Paulo Antunes — início">
-        <img src="/img/paulo-antunes-white.svg" alt="Paulo Antunes" height="32">
+        <img src="/img/paulo-antunes-white.svg" alt="Paulo Antunes" width="97" height="32">
       </a>
       <div class="site-nav-right">
         <nav class="site-nav-links mono" aria-label="Navegação principal">
@@ -29,14 +29,14 @@
     </video>
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="hero-eyebrow mono" aria-hidden="true">// desenvolvedor front-end sênior · acessibilidade web (WCAG 2.2 AA)</p>
+        <p class="hero-eyebrow mono"><span aria-hidden="true">// </span>Paulo Antunes · desenvolvedor front-end sênior · acessibilidade web (WCAG 2.2 AA)</p>
         <h1 class="hero-headline" id="hero-headline"
             aria-label="<?= $label_anos ?> anos construindo uma web que funciona para todos.">
           <?= $label_anos ?> anos construindo uma web que funciona para
           <span class="accent">todos</span>.<span class="cursor" aria-hidden="true">|</span>
         </h1>
         <p class="hero-sub hg">Código, acessibilidade, prazo apertado, cliente exigente — partes diferentes do mesmo ofício: entender o que precisa ser resolvido e resolver.</p>
-        <button class="agent-chip mono" id="open-agent" type="button" aria-label="Agent-ready: veja como agentes de IA se conectam via MCP">
+        <button class="agent-chip mono" id="open-agent" type="button" aria-label="Agent-ready, conectar via MCP: como agentes de IA usam este site" aria-haspopup="dialog">
           <span class="agent-dot" aria-hidden="true"></span>
           <span class="agent-label">AGENT-READY</span>
           <span class="nav-sep" aria-hidden="true">·</span>

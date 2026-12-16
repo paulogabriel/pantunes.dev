@@ -3,7 +3,7 @@
   <div class="site-nav">
     <div class="site-nav-inner">
       <a href="/" aria-label="Paulo Antunes — home">
-        <img src="/img/paulo-antunes-white.svg" alt="Paulo Antunes" height="32">
+        <img src="/img/paulo-antunes-white.svg" alt="Paulo Antunes" width="97" height="32">
       </a>
       <div class="site-nav-right">
         <nav class="site-nav-links mono" aria-label="Main navigation">
@@ -29,14 +29,14 @@
     </video>
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="hero-eyebrow mono" aria-hidden="true">// senior front-end developer · web accessibility (WCAG 2.2 AA)</p>
+        <p class="hero-eyebrow mono"><span aria-hidden="true">// </span>Paulo Antunes · senior front-end developer · web accessibility (WCAG 2.2 AA)</p>
         <h1 class="hero-headline" id="hero-headline"
             aria-label="<?= $label_anos ?> years building a web that works for everyone.">
           <?= $label_anos ?> years building a web that works for
           <span class="accent">everyone</span>.<span class="cursor" aria-hidden="true">|</span>
         </h1>
         <p class="hero-sub hg">Code, accessibility, tight deadlines, demanding clients — different facets of the same craft: understanding what needs to be solved, then solving it.</p>
-        <button class="agent-chip mono" id="open-agent" type="button" aria-label="Agent-ready: show how AI agents connect via MCP">
+        <button class="agent-chip mono" id="open-agent" type="button" aria-label="Agent-ready, connect via MCP: how AI agents use this site" aria-haspopup="dialog">
           <span class="agent-dot" aria-hidden="true"></span>
           <span class="agent-label">AGENT-READY</span>
           <span class="nav-sep" aria-hidden="true">·</span>
