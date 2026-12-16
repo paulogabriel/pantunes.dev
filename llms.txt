@@ -10,6 +10,7 @@
 - **Email:** paulo84@gmail.com
 - **LinkedIn:** https://www.linkedin.com/in/paulogabriel
 - **GitHub:** https://github.com/paulogabriel
+- **Articles:** https://pantunes.dev/articles (Portuguese: https://pantunes.dev/pt/artigos)
 - **Resume:** https://pantunes.dev/resume (PDF: https://pantunes.dev/resume.pdf · JSON Resume: https://pantunes.dev/resume.json)
 - **Availability:** Available for new work — full-time, contract and freelance, remote
 - **Time zone:** UTC−3 (Porto Alegre, no daylight saving) — full overlap with US Eastern working hours, most of US Central
