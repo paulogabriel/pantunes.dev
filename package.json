@@ -30,7 +30,8 @@
     "extends browserslist-config-google"
   ],
   "scripts": {
-    "build": "npm run lint:css && npx sass sass/main.scss dist/main.css --style=compressed && npx webpack --config webpack.config.js && php scripts/build-html.php",
+    "build": "npm run lint:css && npm run check:contrast && npx sass sass/main.scss dist/main.css --style=compressed && npx webpack --config webpack.config.js && php scripts/build-html.php",
+    "check:contrast": "php scripts/check-contrast.php",
     "format": "run-p format:*",
     "format:js": "npx prettier --write js/",
     "format:sass": "npx prettier --write sass/",

@@ -13,6 +13,8 @@
           <span aria-hidden="true" class="nav-sep">·</span>
           <a href="#sec-faq">faq</a>
           <span aria-hidden="true" class="nav-sep">·</span>
+          <a href="/articles">articles</a>
+          <span aria-hidden="true" class="nav-sep">·</span>
           <a href="#sec-contact">contact</a>
           <span aria-hidden="true" class="nav-sep">·</span>
           <button class="nav-terminal-btn mono" id="open-terminal" aria-label="help: open interactive terminal">&gt;help<span class="nav-caret" aria-hidden="true">|</span></button>
