@@ -62,7 +62,8 @@ function ds_ratio(string $a, string $b): float {
   return (max($l1, $l2) + 0.05) / (min($l1, $l2) + 0.05);
 }</code></pre>
 <p>It checks 10 text tokens against 4 backgrounds, plus 5 component pairs like the button text on the button color. That's 45 pairs, and all 45 pass AA (4.5:1). The result is the <a href="/design-system#ds-contrast">contrast matrix</a> on the design system page, so it can't drift from the real CSS.</p>
-<p>The matrix has two limits. It reports, but it doesn't block the build yet. And it only knows flat colors: text over the hero video or a gradient still needs a manual check, which DESIGN.md says explicitly.</p>
+<p>When I first published this, the matrix had two limits. It only reported, without blocking the build. And it only knows flat colors: text over the hero video or a gradient still needs a manual check, which DESIGN.md says explicitly.</p>
+<p><strong>Update, December 16, 2026:</strong> the first limit is gone. A small script, <a href="https://github.com/paulogabriel/pantunes.dev/blob/main/scripts/check-contrast.php">check-contrast.php</a>, checks the same 45 pairs and fails <code>npm run build</code> if any drops below 4.5:1 or points to a token that no longer exists. It runs right after Stylelint.</p>
 
 <h2>A bug I found by writing the rules down</h2>
 <p>While writing the accessibility rules, I copied a line from my own design system page: required fields are explained in text. Then I went to check the contact form. They weren't. There was just an asterisk.</p>
@@ -136,7 +137,8 @@ function ds_ratio(string $a, string $b): float {
   return (max($l1, $l2) + 0.05) / (min($l1, $l2) + 0.05);
 }</code></pre>
 <p>Ele compara 10 tokens de texto com 4 fundos, mais 5 pares de componentes, como o texto do botão sobre a cor do botão. São 45 pares, e os 45 passam no AA (4,5:1). O resultado é a <a href="/pt/design-system#ds-contrast">matriz de contraste</a> da página do design system, que por isso não fica desatualizada em relação ao CSS.</p>
-<p>A matriz tem dois limites. Ela informa, mas ainda não trava o build. E ela só conhece cores chapadas: texto sobre o vídeo do topo ou sobre um degradê ainda precisa de conferência manual, e o DESIGN.md diz isso com todas as letras.</p>
+<p>Quando publiquei, a matriz tinha dois limites. Ela só informava, sem travar o build. E ela só conhece cores chapadas: texto sobre o vídeo do topo ou sobre um degradê ainda precisa de conferência manual, e o DESIGN.md diz isso com todas as letras.</p>
+<p><strong>Atualização, 16 de dezembro de 2026:</strong> o primeiro limite foi resolvido. Um script pequeno, o <a href="https://github.com/paulogabriel/pantunes.dev/blob/main/scripts/check-contrast.php">check-contrast.php</a>, confere os mesmos 45 pares e trava o <code>npm run build</code> se algum ficar abaixo de 4,5:1 ou apontar para um token que não existe mais. Ele roda logo depois do Stylelint.</p>
 
 <h2>Um bug que achei escrevendo as regras</h2>
 <p>Escrevendo as regras de acessibilidade, copiei uma frase da página do meu próprio design system: campos obrigatórios são explicados em texto. Aí fui conferir o formulário de contato. Não eram. Tinha só um asterisco.</p>
