@@ -169,3 +169,97 @@
 
 // Turnstile widget slot: takes no space until the widget renders
 .scan-turnstile:not(:empty) { margin-top: 14px; }
+
+// ── Home section that introduces the scanner ──
+// A solid accent band: the one place on the home where the lime is the background.
+
+.scanner-promo {
+  background: var(--accent);
+  color: var(--bg-hero);
+  padding-block: clamp(56px, 10vw, 112px);
+  text-align: center;
+
+  ::selection { background: var(--bg-hero); color: var(--accent); }
+}
+
+.scanner-promo-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-inline: var(--px);
+}
+
+.scanner-promo-title {
+  margin: 0 0 18px;
+  font-family: var(--font-sans);
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+
+  .cursor { color: var(--bg-hero); }
+}
+
+.scanner-promo-sub {
+  max-width: 540px;
+  margin-inline: auto;
+  font-size: clamp(16px, 1.8vw, 19px);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.scanner-promo-form {
+  display: flex;
+  gap: 10px;
+  max-width: 680px;
+  margin: 36px auto 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--bg-hero);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--black) 28%, transparent);
+
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 56px;
+    padding: 14px 16px;
+    border: 1px solid var(--border-hov);
+    border-radius: 4px;
+    background: var(--bg-contact);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 16px; // avoids iOS zoom on focus
+
+    &::placeholder { color: var(--ink-muted); }
+    &:focus-visible { outline: 2px solid var(--cyan); outline-offset: 0; }
+  }
+
+  .scanner-promo-btn {
+    flex: none;
+    width: auto;
+    min-height: 56px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  @media screen and (max-width: 560px) {
+    flex-direction: column;
+    input { flex: none; }
+    .scanner-promo-btn { width: 100%; }
+  }
+}
+
+.scanner-promo-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  li::before { content: '✓ '; content: '✓ ' / ''; }
+}

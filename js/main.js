@@ -588,3 +588,16 @@ function showBanner(form, msg) {
 function clearBanner(form) {
   form.querySelector('.form-error')?.remove();
 }
+
+// ── Scanner CTA: hand the typed address to the scanner page ──────────────────
+(function () {
+  const form = document.querySelector('.scanner-promo-form');
+  if (!form) return;
+  form.addEventListener('submit', e => {
+    e.preventDefault(); // a native GET would leave a stray "?" on the scanner address
+    const url = form.querySelector('input').value.trim();
+    // sessionStorage, not the query string: a pasted address can carry tokens
+    try { if (url) sessionStorage.setItem('scanUrl', url); } catch { /* storage blocked: the visitor types it again */ }
+    location.assign(form.action);
+  });
+}());

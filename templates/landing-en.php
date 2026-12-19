@@ -41,6 +41,7 @@ $label_footer = $anos_web > 20 ? '20+ years of web' : "{$anos_web} years of web"
     <?php require __DIR__ . '/partials/en/about.php'; ?>
     <?php $clients_lang = 'en'; require __DIR__ . '/partials/clients.php'; ?>
     <?php $system_lang = 'en'; require __DIR__ . '/partials/system.php'; ?>
+    <?php $scanner_lang = 'en'; require __DIR__ . '/partials/scanner-promo.php'; ?>
     <?php $faq_lang = 'en'; require __DIR__ . '/partials/faq.php'; ?>
     <?php require __DIR__ . '/partials/en/contact.php'; ?>
   </main>
