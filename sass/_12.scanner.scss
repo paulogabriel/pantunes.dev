@@ -2,18 +2,9 @@
 
 #scanner-main { max-width: 800px; }
 
-// Raised card: lighter than the page, with the field sunk back to the page colour.
-// Muted ink and plain pink fail AA on this background, hence the overrides.
+// Card look shared with the contact forms: see _4.contact.scss
 .scan-card {
-  padding: 28px;
-  border: 1px solid var(--border-2);
-  border-top-color: var(--border-hov);
-  border-radius: 6px;
-  background: var(--border-2);
-
-  input { background: var(--bg-about); }
-  .field-label, .scan-note { color: var(--ink-2); }
-  .scan-error { color: color-mix(in srgb, var(--pink) 60%, var(--white)); }
+  .scan-note { color: var(--ink-2); }
   .scan-status::before { border-color: var(--ink-muted); border-top-color: var(--accent); }
 }
 
@@ -151,10 +142,6 @@
 
 .scan-cta {
   margin-top: 48px;
-  padding: 28px;
-  border: 1px solid var(--border-2);
-  border-radius: 6px;
-  background: var(--bg-about);
 
   .hg { margin: 10px 0 24px; color: var(--ink-2); line-height: 1.6; }
 

@@ -310,6 +310,33 @@
   &:disabled { opacity: .6; cursor: not-allowed; transform: none; }
 }
 
+// ── Raised card (home contact form and both scanner cards) ──
+// Lighter than the page, with the fields sunk back to the page colour.
+// Muted ink and plain pink fail AA on this background, hence the overrides.
+
+.contact-card,
+.scan-card,
+.scan-cta {
+  padding: 28px;
+  border: 1px solid var(--border-2);
+  border-top-color: var(--border-hov);
+  border-radius: 6px;
+  background: var(--border-2);
+
+  input,
+  .form-group input,
+  .form-group textarea { background: var(--bg-contact); }
+
+  .field-label,
+  .form-legend { color: var(--ink-2); }
+
+  .required-mark,
+  .field-hint,
+  .form-error { color: color-mix(in srgb, var(--pink) 60%, var(--white)); }
+
+  @media screen and (max-width: 480px) { padding: 20px; }
+}
+
 // ── CONNECT divider ──
 
 .social-divider {
