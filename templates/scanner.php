@@ -142,6 +142,7 @@ $strings = $pt ? [
     ) ?></p>
   </div>
 
+  <div class="scan-card">
   <form class="scan-form" id="scan-form" novalidate data-action="/api/scan.php" data-lang="<?= $pt ? 'pt' : 'en' ?>"<?php $tsKey = getenv('TURNSTILE_SITEKEY') ?: ''; if ($tsKey !== '') echo ' data-turnstile="' . htmlspecialchars($tsKey, ENT_QUOTES) . '"'; ?>>
     <div class="form-group">
       <label for="scan-url" class="field-label mono"><?= $L('PAGE ADDRESS', 'ENDEREÇO DA PÁGINA') ?></label>
@@ -160,6 +161,7 @@ $strings = $pt ? [
 
   <div class="scan-status" id="scan-status" role="status" aria-live="polite"></div>
   <p class="form-error scan-error" id="scan-error" role="alert" hidden></p>
+  </div>
 
   <section class="scan-result" id="scan-result" aria-labelledby="scan-result-title" hidden>
     <h2 class="scan-result-title" id="scan-result-title" tabindex="-1"></h2>
