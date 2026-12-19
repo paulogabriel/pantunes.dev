@@ -23,6 +23,10 @@ $strings = $pt ? [
   'more'        => 'e {types} ({items})',
   'noneTitle'   => 'Nenhum problema encontrado pelas verificações automáticas.',
   'noneText'    => 'Isso não significa que a página seja acessível: ferramentas automáticas pegam só parte dos critérios da WCAG. Teste com teclado e leitor de tela ainda faz diferença.',
+  'ctaTitle'    => 'Quer corrigir isso?',
+  'ctaText'     => 'Esta foi uma triagem automática de uma única página. Para corrigir os problemas, posso fazer uma revisão completa do site e propor um plano de trabalho. Conte o que você precisa e eu respondo por e-mail.',
+  'ctaTitleNone' => 'Quer ir além da checagem automática?',
+  'ctaTextNone' => 'Navegação por teclado, uso com leitor de tela e textos alternativos que façam sentido só aparecem em teste manual. Se quiser essa revisão, conte sobre o site e eu respondo por e-mail.',
   'errInvalid'  => 'Não consegui usar esse endereço. Confira se é uma página pública, como https://seusite.com.br.',
   'errUnreach'  => 'Não consegui abrir essa página. Ela está no ar e aberta ao público?',
   'errRate'     => 'Muitas análises em pouco tempo. Aguarde alguns minutos e tente de novo.',
@@ -50,6 +54,10 @@ $strings = $pt ? [
   'more'        => 'and {types} ({items})',
   'noneTitle'   => 'No problems found by the automated checks.',
   'noneText'    => 'That does not mean the page is accessible: automated tools catch only part of the WCAG criteria. Testing with a keyboard and a screen reader still matters.',
+  'ctaTitle'    => 'Want these fixed?',
+  'ctaText'     => 'This was an automated check of a single page. To fix these problems, I can run a full review of the site and propose a plan of work. Tell me what you need and I will reply by email.',
+  'ctaTitleNone' => 'Want to go beyond the automated check?',
+  'ctaTextNone' => 'Keyboard navigation, screen reader use and alt text that actually makes sense only show up in manual testing. If you would like that review, tell me about the site and I will reply by email.',
   'errInvalid'  => 'I could not use that address. Check it is a public page, like https://yoursite.com.',
   'errUnreach'  => 'I could not open that page. Is it live and open to the public?',
   'errRate'     => 'Too many scans in a short time. Please wait a few minutes and try again.',
@@ -160,11 +168,8 @@ $strings = $pt ? [
     <p class="scan-more" id="scan-more" hidden></p>
 
     <div class="scan-cta">
-      <h2 class="scan-cta-title"><?= $L('Want these fixed?', 'Quer corrigir isso?') ?></h2>
-      <p class="hg"><?= $L(
-        'This was an automated check of a single page. To fix these problems, I can run a full review of the site and propose a plan of work. Tell me what you need and I will reply by email.',
-        'Esta foi uma triagem automática de uma única página. Para corrigir os problemas, posso fazer uma revisão completa do site e propor um plano de trabalho. Conte o que você precisa e eu respondo por e-mail.'
-      ) ?></p>
+      <h2 class="scan-cta-title" id="scan-cta-title"></h2>
+      <p class="hg" id="scan-cta-text"></p>
       <form class="contact-form" id="scan-contact" novalidate aria-label="<?= $e($L('Contact form', 'Formulário de contato')) ?>" data-action="/api/contato.php">
         <div class="visually-hidden" aria-hidden="true">
           <label for="scan-website">Website</label>

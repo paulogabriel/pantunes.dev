@@ -113,6 +113,9 @@ inject();
 
     const empty = data.totalIssues === 0;
     none.hidden = !empty;
+    // Without findings there is nothing to fix: offer the manual review instead
+    $('scan-cta-title').textContent = empty ? S.ctaTitleNone : S.ctaTitle;
+    $('scan-cta-text').textContent = empty ? S.ctaTextNone : S.ctaText;
     more.hidden = true;
 
     if (empty) {
