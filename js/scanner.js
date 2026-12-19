@@ -74,7 +74,8 @@ inject();
   });
 
   function render(data, target) {
-    const host = target.hostname.replace(/^www\./, '');
+    // Host + caminho da página analisada (sem www, query e barra final): deixa claro que é uma página, não o site todo
+    const host = target.hostname.replace(/^www\./, '') + target.pathname.replace(/\/+$/, '');
     const title = $('scan-result-title');
     const none = $('scan-none');
     const list = $('scan-list');
