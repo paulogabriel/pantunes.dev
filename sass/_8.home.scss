@@ -1,0 +1,128 @@
+// ── Home: services, design system line and anchor offset ──
+
+// The sticky nav must not cover the section it jumps to
+main > section[id] { scroll-margin-top: 72px; }
+
+.services,
+.work {
+  border-top: 1px solid var(--border);
+  padding-block: clamp(56px, 8vw, 96px);
+}
+
+.services-inner,
+.work-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-inline: var(--px);
+}
+
+.services-title,
+.work-title {
+  margin: 0 0 14px;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.services-sub,
+.work-sub { margin-bottom: 36px; color: var(--ink-2); line-height: 1.6; }
+
+.services-grid,
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 18px;
+  list-style: none;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-2);
+  border-top: 2px solid var(--accent);
+  border-radius: 6px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.55;
+
+  h3 { font-family: var(--font-sans); font-size: 20px; color: var(--ink); }
+  ul { padding-left: 18px; list-style: disc; }
+}
+
+.service-num { font-size: 11px; color: var(--accent); }
+
+.service-link {
+  margin-top: auto;
+  padding-block: 10px;
+  color: var(--cyan);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover { text-decoration: underline; }
+  &:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+}
+
+.about-system {
+  grid-column: 1 / -1;
+  padding-top: 32px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+
+  a { color: var(--cyan); }
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border-2);
+  border-radius: 6px;
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-bottom: 1px solid var(--border-2);
+  }
+}
+
+.work-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.55;
+
+  h3 { font-family: var(--font-sans); font-size: 20px; color: var(--ink); }
+}
+
+.work-domain { font-size: 11px; color: var(--accent); }
+
+// Four projects in one row; two, then one, as the screen narrows
+.work-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  @media screen and (max-width: 1000px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media screen and (max-width: 560px)  { grid-template-columns: minmax(0, 1fr); }
+}
+
+.work-tag {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border: 1px solid var(--orange);
+  border-radius: 3px;
+  font-size: 11px;
+  color: var(--orange);
+}

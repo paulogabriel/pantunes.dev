@@ -28,7 +28,7 @@ inject();
   const eyebrow = document.querySelector('.hero-eyebrow');
   const headline = document.querySelector('.hero-headline');
   const sub      = document.querySelector('.hero-sub');
-  const cta      = document.querySelector('.btn-cta');
+  const cta      = document.querySelector('.hero-actions');
   if (!eyebrow || !headline || !sub) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -123,9 +123,6 @@ inject();
   const aboutMeta  = document.querySelector('.about-meta');
   const expTitle   = document.querySelector('.exp-title');
   const expList    = document.querySelector('.exp-list');
-  const skillTitle = document.querySelector('.skills-title');
-  const cards      = [...document.querySelectorAll('.skill-card')];
-  const aboutCta   = document.querySelector('.about-cta .btn-cta');
   if (!section || !aboutTitle) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -135,9 +132,6 @@ inject();
     aboutMeta?.classList.add('is-visible');
     expTitle?.classList.add('is-visible');
     expList?.classList.add('is-visible');
-    skillTitle?.classList.add('is-visible');
-    cards.forEach(c => c.classList.add('is-visible'));
-    aboutCta?.classList.add('is-visible');
   }
 
   if (reduced) { revealAll(); return; }
@@ -177,149 +171,10 @@ inject();
           expTitle?.classList.add('is-visible');
           expList?.classList.add('is-visible');
         }, 200);
-
-        // 3. What I do — reveal
-        setTimeout(() => {
-          skillTitle?.classList.add('is-visible');
-
-          // 4. Cards — stagger
-          setTimeout(() => {
-            cards.forEach((card, i) => {
-              setTimeout(() => card.classList.add('is-visible'), i * 80);
-            });
-            setTimeout(() => aboutCta?.classList.add('is-visible'), cards.length * 80 + 150);
-          }, 300);
-        }, 350);
       }, 150);
     });
   }, { threshold: Math.min(0.3, (window.innerHeight * 0.25) / section.offsetHeight) });
 
-  obs.observe(section);
-}());
-
-// ── Selected work reveal ──────────────────────────────────────────────────────
-(function () {
-  const section = document.querySelector('#sec-clients');
-  if (!section) return;
-  const els = section.querySelectorAll('.clients-controls, .clients-viewport');
-  const show = () => els.forEach(el => el.classList.add('is-visible'));
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (reduced) show();
-  else {
-    const title  = section.querySelector('.clients-title');
-    const cursor = title.querySelector('.cursor');
-    const chars  = [...title.getAttribute('aria-label')];
-    while (title.firstChild && title.firstChild !== cursor) title.removeChild(title.firstChild);
-    const textNode = document.createTextNode('');
-    title.insertBefore(textNode, cursor);
-
-    const type = onDone => {
-      let idx = 0;
-      (function step() {
-        if (idx >= chars.length) { onDone(); return; }
-        textNode.nodeValue += chars[idx++];
-        setTimeout(step, 55 + Math.random() * 30);
-      }());
-    };
-
-    const obs = new IntersectionObserver(entries => {
-      if (!entries[0].isIntersecting) return;
-      obs.disconnect();
-      type(() => setTimeout(show, 150));
-    }, { threshold: 0.25 });
-    obs.observe(section);
-  }
-
-  // ── Work band: pause (WCAG 2.2.2) and focus not obscured (2.4.11) ──
-  const viewport = section.querySelector('.clients-viewport');
-  const track    = section.querySelector('.clients-track');
-  const btn      = section.querySelector('.clients-toggle');
-  const KEY      = 'clientsPaused';
-
-  section.classList.remove('no-js');
-  btn.hidden = false;
-
-  let stored = null;
-  try { stored = localStorage.getItem(KEY); } catch (e) {}
-  let userPaused = stored === null ? reduced : stored === '1';
-  let focusInside = false;
-
-  // Swap the animation for manual scrolling, keeping the visible position
-  function enterManual() {
-    if (viewport.classList.contains('is-manual')) return;
-    const x = -new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
-    viewport.classList.add('is-manual');
-    viewport.tabIndex = 0;
-    viewport.scrollLeft = x;
-  }
-
-  function exitManual() {
-    if (!viewport.classList.contains('is-manual')) return;
-    const half = track.scrollWidth / 2;
-    const progress = (viewport.scrollLeft % half) / half;
-    const duration = parseFloat(getComputedStyle(track).animationDuration) || 60;
-    track.style.animationDelay = `${-progress * duration}s`;
-    viewport.classList.remove('is-manual');
-    viewport.removeAttribute('tabindex');
-    viewport.scrollLeft = 0;
-  }
-
-  function sync() {
-    (userPaused || focusInside) ? enterManual() : exitManual();
-    btn.dataset.state = userPaused ? 'paused' : 'playing';
-    btn.querySelector('.clients-toggle-text').textContent = userPaused ? btn.dataset.play : btn.dataset.pause;
-    btn.setAttribute('aria-label', userPaused ? btn.dataset.playLabel : btn.dataset.pauseLabel);
-  }
-
-  btn.addEventListener('click', () => {
-    userPaused = !userPaused;
-    try { localStorage.setItem(KEY, userPaused ? '1' : '0'); } catch (e) {}
-    sync();
-  });
-
-  viewport.addEventListener('focusin', e => {
-    focusInside = true;
-    sync();
-    const card = e.target.closest('.client-card');
-    if (card) card.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  });
-
-  viewport.addEventListener('focusout', e => {
-    if (viewport.contains(e.relatedTarget)) return;
-    focusInside = false;
-    sync();
-  });
-
-  sync();
-}());
-
-// ── Built on a system: title typing + reveal ──────────────────────────────────
-(function () {
-  const section = document.querySelector('#sec-system');
-  if (!section) return;
-  const els  = section.querySelectorAll('.system-sub, .system-stat, .system-grid, .system-link');
-  const show = () => els.forEach(el => el.classList.add('is-visible'));
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { show(); return; }
-
-  const title  = section.querySelector('.system-title');
-  const cursor = title.querySelector('.cursor');
-  const chars  = [...title.getAttribute('aria-label')];
-  while (title.firstChild && title.firstChild !== cursor) title.removeChild(title.firstChild);
-  const textNode = document.createTextNode('');
-  title.insertBefore(textNode, cursor);
-
-  const obs = new IntersectionObserver(entries => {
-    if (!entries[0].isIntersecting) return;
-    obs.disconnect();
-    let idx = 0;
-    (function step() {
-      if (idx >= chars.length) { setTimeout(show, 150); return; }
-      textNode.nodeValue += chars[idx++];
-      setTimeout(step, 55 + Math.random() * 30);
-    }());
-  }, { threshold: 0.25 });
   obs.observe(section);
 }());
 
@@ -468,7 +323,7 @@ function scrollTo(target) {
   target.scrollIntoView({ behavior: 'smooth' });
 }
 
-// Hero CTA button → first section
+// Buttons that scroll to a section
 document.querySelectorAll('[data-scroll-to]').forEach(btn => {
   btn.addEventListener('click', () => scrollTo(document.querySelector(btn.dataset.scrollTo)));
 });
@@ -478,6 +333,32 @@ document.querySelectorAll('a[href^="#sec-"]').forEach(link => {
   link.addEventListener('click', e => {
     e.preventDefault();
     scrollTo(document.querySelector(link.getAttribute('href')));
+  });
+});
+
+// ── Home menu on small screens ───────────────────────────────────────────────
+(function () {
+  const btn = document.querySelector('.nav-menu-btn');
+  const nav = document.getElementById('site-nav-links');
+  if (!btn || !nav) return;
+
+  const close = () => { nav.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
+  document.documentElement.classList.add('has-menu'); // without JS the links just wrap
+  btn.addEventListener('click', () => btn.setAttribute('aria-expanded', nav.classList.toggle('is-open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a, button')) close(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) { close(); btn.focus(); }
+  });
+}());
+
+// ── Service cards: start the contact message ─────────────────────────────────
+document.querySelectorAll('[data-msg]').forEach(link => {
+  link.addEventListener('click', () => {
+    const field = document.getElementById('field-message');
+    // never overwrite what the visitor typed
+    if (field && (!field.value || field.dataset.prefilled === field.value)) {
+      field.value = field.dataset.prefilled = link.dataset.msg;
+    }
   });
 });
 
