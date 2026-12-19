@@ -26,8 +26,8 @@ $strings = $pt ? [
   'errFailed'   => 'A análise falhou. Tente de novo em instantes.',
   'errNetwork'  => 'Erro de conexão. Verifique a internet e tente de novo.',
   'errUrlEmpty' => 'Informe o endereço de uma página.',
-  'msg'         => "Rodei o scanner em {url}: {items} itens em {types} tipos de problema de acessibilidade.\n\nQuero ajuda para corrigir.",
-  'msgNone'     => "Rodei o scanner em {url} e ele não achou problemas, mas gostaria de uma revisão manual de acessibilidade.",
+  'msg'         => "Rodei o scanner em {url}: {items} itens em {types} tipos de problema de acessibilidade.\n\nGostaria de uma proposta de revisão e correção.",
+  'msgNone'     => "Rodei o scanner em {url} e ele não achou problemas, mas gostaria de uma proposta de revisão manual de acessibilidade.",
   'sending'     => 'Enviando…',
   'sent'        => 'Mensagem enviada! Respondo em breve.',
   'errName'     => 'Informe seu nome (mínimo 2 caracteres).',
@@ -47,8 +47,8 @@ $strings = $pt ? [
   'errFailed'   => 'The scan failed. Please try again in a moment.',
   'errNetwork'  => 'Connection error. Check your internet and try again.',
   'errUrlEmpty' => 'Enter the address of a page.',
-  'msg'         => "I ran the scanner on {url}: {items} items across {types} types of accessibility problem.\n\nI would like help fixing them.",
-  'msgNone'     => "I ran the scanner on {url} and it found no problems, but I would like a manual accessibility review.",
+  'msg'         => "I ran the scanner on {url}: {items} items across {types} types of accessibility problem.\n\nI would like a proposal to review and fix them.",
+  'msgNone'     => "I ran the scanner on {url} and it found no problems, but I would like a proposal for a manual accessibility review.",
   'sending'     => 'Sending…',
   'sent'        => 'Message sent! I will reply soon.',
   'errName'     => 'Enter your name (at least 2 characters).',
@@ -147,10 +147,10 @@ $strings = $pt ? [
     <p class="scan-more" id="scan-more" hidden></p>
 
     <div class="scan-cta">
-      <h2 class="scan-cta-title"><?= $L('Want these fixed?', 'Quer ajuda para corrigir?') ?></h2>
+      <h2 class="scan-cta-title"><?= $L('Want these fixed?', 'Quer corrigir isso?') ?></h2>
       <p class="hg"><?= $L(
-        'Tell me where to reach you. I will explain what is behind each problem, where it is on the page and how to fix it.',
-        'Diga como falar com você. Explico o que está por trás de cada problema, onde ele está na página e como corrigir.'
+        'This was an automated check of a single page. To fix these problems, I can run a full review of the site and propose a plan of work. Tell me what you need and I will reply by email.',
+        'Esta foi uma triagem automática de uma única página. Para corrigir os problemas, posso fazer uma revisão completa do site e propor um plano de trabalho. Conte o que você precisa e eu respondo por e-mail.'
       ) ?></p>
       <form class="contact-form" id="scan-contact" novalidate aria-label="<?= $e($L('Contact form', 'Formulário de contato')) ?>" data-action="/api/contato.php">
         <div class="visually-hidden" aria-hidden="true">
