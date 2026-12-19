@@ -15,7 +15,7 @@ $desc   = $L(
 );
 $strings = $pt ? [
   'scanning'    => 'Analisando a página… pode levar até 30 segundos.',
-  'summary'     => '{items} itens em {types} tipos de problema encontrados em {host}.',
+  'summary'     => '{items} itens em {types} tipos de problema encontrados na página {host}.',
   'items'       => ['{n} item', '{n} itens'],
   'more'        => 'e mais {types} tipos de problema ({items} itens)',
   'noneTitle'   => 'Nenhum problema encontrado pelas verificações automáticas.',
@@ -36,7 +36,7 @@ $strings = $pt ? [
   'errSend'     => 'Erro ao enviar. Tente novamente.',
 ] : [
   'scanning'    => 'Scanning the page… this can take up to 30 seconds.',
-  'summary'     => '{items} items across {types} types of problem found on {host}.',
+  'summary'     => '{items} items across {types} types of problem found on the page {host}.',
   'items'       => ['{n} item', '{n} items'],
   'more'        => 'and {types} more types of problem ({items} items)',
   'noneTitle'   => 'No problems found by the automated checks.',
