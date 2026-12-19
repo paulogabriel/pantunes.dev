@@ -145,3 +145,6 @@
 @media (prefers-reduced-motion: reduce) {
   .scan-form .btn-submit { transition: none; }
 }
+
+// Turnstile widget slot: takes no space until the widget renders
+.scan-turnstile:not(:empty) { margin-top: 14px; }

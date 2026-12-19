@@ -28,6 +28,9 @@ $strings = $pt ? [
   'errRate'     => 'Muitas análises em pouco tempo. Aguarde alguns minutos e tente de novo.',
   'errFailed'   => 'A análise falhou. Tente de novo em instantes.',
   'errNetwork'  => 'Erro de conexão. Verifique a internet e tente de novo.',
+  'errCaptcha'  => 'A verificação de segurança não passou. Recarregue a página e tente de novo.',
+  'errBusy'     => 'O scanner está ocupado agora. Tente de novo em um minuto.',
+  'errTimeout'  => 'Essa página demorou demais para ser analisada. Tente outra página.',
   'errUrlEmpty' => 'Informe o endereço de uma página.',
   'msg'         => "Rodei o scanner de acessibilidade em {url}: {items} em {types}.\n\nGostaria de uma proposta de revisão e correção.",
   'msgNone'     => "Rodei o scanner em {url} e ele não achou problemas, mas gostaria de uma proposta de revisão manual de acessibilidade.",
@@ -52,6 +55,9 @@ $strings = $pt ? [
   'errRate'     => 'Too many scans in a short time. Please wait a few minutes and try again.',
   'errFailed'   => 'The scan failed. Please try again in a moment.',
   'errNetwork'  => 'Connection error. Check your internet and try again.',
+  'errCaptcha'  => 'The security check did not pass. Reload the page and try again.',
+  'errBusy'     => 'The scanner is busy right now. Please try again in a minute.',
+  'errTimeout'  => 'That page took too long to analyze. Try another page.',
   'errUrlEmpty' => 'Enter the address of a page.',
   'msg'         => "I ran the accessibility scanner on {url}: {items} across {types}.\n\nI would like a proposal to review and fix them.",
   'msgNone'     => "I ran the scanner on {url} and it found no problems, but I would like a proposal for a manual accessibility review.",
@@ -128,7 +134,7 @@ $strings = $pt ? [
     ) ?></p>
   </div>
 
-  <form class="scan-form" id="scan-form" novalidate data-action="/api/scan.php" data-lang="<?= $pt ? 'pt' : 'en' ?>">
+  <form class="scan-form" id="scan-form" novalidate data-action="/api/scan.php" data-lang="<?= $pt ? 'pt' : 'en' ?>"<?php $tsKey = getenv('TURNSTILE_SITEKEY') ?: ''; if ($tsKey !== '') echo ' data-turnstile="' . htmlspecialchars($tsKey, ENT_QUOTES) . '"'; ?>>
     <div class="form-group">
       <label for="scan-url" class="field-label mono"><?= $L('PAGE ADDRESS', 'ENDEREÇO DA PÁGINA') ?></label>
       <div class="scan-form-row">
@@ -141,6 +147,7 @@ $strings = $pt ? [
       'Automated scan of one public page. It finds only part of the WCAG problems and does not certify compliance. I do not store the address you scan.',
       'Análise automática de uma página pública. Encontra só parte dos problemas da WCAG e não certifica conformidade. Não guardo o endereço que você analisa.'
     ) ?></p>
+    <div class="scan-turnstile" id="scan-turnstile"></div>
   </form>
 
   <div class="scan-status" id="scan-status" role="status" aria-live="polite"></div>
