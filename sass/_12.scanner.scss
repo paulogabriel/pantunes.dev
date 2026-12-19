@@ -2,8 +2,22 @@
 
 #scanner-main { max-width: 800px; }
 
+// Raised card: lighter than the page, with the field sunk back to the page colour.
+// Muted ink and plain pink fail AA on this background, hence the overrides.
+.scan-card {
+  padding: 28px;
+  border: 1px solid var(--border-2);
+  border-top-color: var(--border-hov);
+  border-radius: 6px;
+  background: var(--border-2);
+
+  input { background: var(--bg-about); }
+  .field-label, .scan-note { color: var(--ink-2); }
+  .scan-error { color: color-mix(in srgb, var(--pink) 60%, var(--white)); }
+  .scan-status::before { border-color: var(--ink-muted); border-top-color: var(--accent); }
+}
+
 .scan-form {
-  padding-bottom: 8px;
 
   .field-label { margin-bottom: 2px; }
 }
@@ -37,11 +51,30 @@
 }
 
 .scan-status {
-  min-height: 1.5em;
-  margin-top: 16px;
   font-size: 14px;
   color: var(--ink-2);
 }
+
+// The status line only has text while a scan is running, so the spinner needs no extra class
+.scan-status:not(:empty) {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border-hov);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: scan-spin .8s linear infinite;
+  }
+}
+
+@keyframes scan-spin { to { transform: rotate(360deg); } }
 
 .scan-error {
   margin-top: 16px;
@@ -144,6 +177,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .scan-form .btn-submit { transition: none; }
+  .scan-status:not(:empty)::before { animation: none; }
 }
 
 // Turnstile widget slot: takes no space until the widget renders
