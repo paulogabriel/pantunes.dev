@@ -30,6 +30,26 @@ inject();
     input.removeAttribute('aria-invalid');
   }
 
+  // Cloudflare Turnstile (only when the page was built with a site key)
+  const tsKey = form.dataset.turnstile;
+  let tsToken = '';
+  let tsId = null;
+  if (tsKey) {
+    window.onScanTurnstile = () => {
+      tsId = window.turnstile.render('#scan-turnstile', {
+        sitekey: tsKey,
+        language: lang === 'pt' ? 'pt-br' : 'en',
+        callback: t => { tsToken = t; },
+        'expired-callback': () => { tsToken = ''; },
+        'error-callback': () => { tsToken = ''; },
+      });
+    };
+    const sc = document.createElement('script');
+    sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onScanTurnstile';
+    sc.async = true;
+    document.head.appendChild(sc);
+  }
+
   const normalize = raw => (/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
 
   form.addEventListener('submit', async e => {
@@ -43,6 +63,12 @@ inject();
     let target;
     try { target = new URL(normalize(raw)); } catch { showError(S.errInvalid); input.focus(); return; }
 
+    // Scan the page itself: query strings and fragments can carry tokens (reset links, magic links)
+    target.search = '';
+    target.hash = '';
+
+    if (tsKey && !tsToken) { showError(S.errCaptcha); return; }
+
     btn.disabled = true;
     btn.setAttribute('aria-busy', 'true');
     statusEl.textContent = S.scanning;
@@ -53,7 +79,7 @@ inject();
       const res = await fetch(form.dataset.action, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ url: target.href, lang }),
+        body: JSON.stringify({ url: target.href, lang, turnstile: tsToken }),
         signal: ctrl.signal,
       });
       clearTimeout(timer);
@@ -61,7 +87,7 @@ inject();
       statusEl.textContent = '';
 
       if (!data.ok) {
-        const map = { invalid_url: S.errInvalid, unreachable: S.errUnreach, rate_limited: S.errRate };
+        const map = { invalid_url: S.errInvalid, unreachable: S.errUnreach, rate_limited: S.errRate, captcha: S.errCaptcha, busy: S.errBusy, timeout: S.errTimeout };
         showError(map[data.error] || S.errFailed);
         return;
       }
@@ -70,6 +96,7 @@ inject();
       statusEl.textContent = '';
       showError(S.errNetwork);
     } finally {
+      if (tsKey && window.turnstile && tsId !== null) { tsToken = ''; window.turnstile.reset(tsId); } // tokens are single-use
       btn.disabled = false;
       btn.removeAttribute('aria-busy');
     }

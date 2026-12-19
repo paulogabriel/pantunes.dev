@@ -2,11 +2,30 @@
 // The scanning engine lives in a private Cloudflare Worker (hiraku-scanner); this file only
 // guards the door: same-site origin, rate limit, input checks, and a whitelist on the way back.
 // Env vars required: HIRAKU_SCAN_URL (Worker base URL), HIRAKU_SCAN_KEY (shared secret)
+// Optional: TURNSTILE_SECRET (when set, every scan needs a valid Cloudflare Turnstile token)
 
 import { rateLimit, clientIp, originOf, isAllowedOrigin } from './_lib/mail.js';
 
 const RATE_MAP = new Map();
 const MAX_SHOWN = 15;
+
+// Cloudflare Turnstile: enforced only when TURNSTILE_SECRET is set, so the page keeps working until it is configured
+async function turnstileOk(token, ip) {
+  const secret = process.env.TURNSTILE_SECRET;
+  if (!secret) return 'skip';
+  if (typeof token !== 'string' || !token || token.length > 2048) return false;
+  try {
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: new URLSearchParams({ secret, response: token, ...(ip && ip !== 'unknown' ? { remoteip: ip } : {}) }),
+      signal: AbortSignal.timeout(8_000),
+    });
+    const out = await r.json();
+    return out?.success === true;
+  } catch {
+    return null; // verification service unreachable: fail closed, but say "unavailable", not "bot"
+  }
+}
 
 const int = n => (Number.isFinite(n) && n >= 0 ? Math.min(Math.trunc(n), 1_000_000) : 0);
 
@@ -37,6 +56,10 @@ export default async function handler(req, res) {
     return res.status(503).json({ ok: false, error: 'unavailable' });
   }
 
+  const captcha = await turnstileOk(req.body?.turnstile, clientIp(req));
+  if (captcha === null) return res.status(503).json({ ok: false, error: 'unavailable' });
+  if (captcha === false) return res.status(403).json({ ok: false, error: 'captcha' });
+
   limit.record();
 
   try {
@@ -49,8 +72,9 @@ export default async function handler(req, res) {
     const data = await upstream.json().catch(() => null);
 
     if (!data?.ok) {
-      const code = data?.error === 'invalid_url' ? 'invalid_url' : data?.error === 'unreachable' ? 'unreachable' : 'failed';
-      return res.status(code === 'invalid_url' ? 422 : 502).json({ ok: false, error: code });
+      const known = { invalid_url: 422, unreachable: 502, busy: 429, timeout: 504 };
+      const code = Object.hasOwn(known, data?.error) ? data.error : 'failed';
+      return res.status(known[code] ?? 502).json({ ok: false, error: code });
     }
 
     // Whitelist: only title and count ever leave this function
