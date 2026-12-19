@@ -29,6 +29,12 @@ if (preg_match('#^/(pt/artigos|articles)(?:/([a-z0-9-]+))?$#', $path, $am)) {
     if ($article = article_by_slug($am[2], $lang)) { require __DIR__ . '/templates/article.php'; exit; }
 }
 
+if (preg_match('#^/(pt/)?scanner/?$#', $path, $sc)) {
+    $lang = empty($sc[1]) ? 'en' : 'pt';
+    require __DIR__ . '/templates/scanner.php';
+    exit;
+}
+
 if (preg_match('#^/resume/?$#', $path)) {
     require __DIR__ . '/templates/resume.php';
     exit;

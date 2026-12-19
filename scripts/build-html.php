@@ -47,6 +47,12 @@ foreach (['en' => '/design-system', 'pt' => '/pt/design-system'] as $lang => $di
     echo "✓ public$dir/index.html\n";
 }
 
+foreach (['en' => '/scanner', 'pt' => '/pt/scanner'] as $lang => $dir) {
+    mkdir_p($outDir . $dir);
+    file_put_contents($outDir . $dir . '/index.html', render($root . '/templates/scanner.php', ['lang' => $lang]));
+    echo "✓ public$dir/index.html\n";
+}
+
 mkdir_p($outDir . '/resume');
 file_put_contents($outDir . '/resume/index.html', render($root . '/templates/resume.php'));
 echo "✓ public/resume/index.html\n";
