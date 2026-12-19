@@ -16,6 +16,8 @@ inject();
   const result = $('scan-result');
   const fill = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k]);
   const fmt = n => n.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US');
+  // Singular quando n === 1: "1 item", "2 itens"
+  const plural = (forms, n) => fill(forms[n === 1 ? 0 : 1], { n: fmt(n) });
 
   function showError(msg) {
     errorEl.textContent = msg;
@@ -90,7 +92,12 @@ inject();
       title.textContent = S.noneTitle;
       none.textContent = S.noneText;
     } else {
-      title.textContent = fill(S.summary, { items: fmt(data.totalIssues), types: fmt(data.totalTypes), host });
+      title.textContent = fill(S.summary, {
+        items: plural(S.items, data.totalIssues),
+        types: plural(S.types, data.totalTypes),
+        found: S.found[data.totalIssues === 1 ? 0 : 1],
+        host,
+      });
       data.shown.forEach(s => {
         const li = document.createElement('li');
         li.className = 'scan-item';
@@ -99,12 +106,15 @@ inject();
         name.textContent = s.title;
         const count = document.createElement('span');
         count.className = 'scan-item-count mono';
-        count.textContent = fill(S.items[s.count === 1 ? 0 : 1], { n: fmt(s.count) });
+        count.textContent = plural(S.items, s.count);
         li.append(name, count);
         list.append(li);
       });
       if (data.hiddenTypes > 0) {
-        more.textContent = fill(S.more, { types: fmt(data.hiddenTypes), items: fmt(data.hiddenCount) });
+        more.textContent = fill(S.more, {
+          types: plural(S.typesMore, data.hiddenTypes),
+          items: plural(S.items, data.hiddenCount),
+        });
         more.hidden = false;
       }
     }
@@ -113,7 +123,7 @@ inject();
     if (!msg.dataset.touched) {
       msg.value = empty
         ? fill(S.msgNone, { url: target.href })
-        : fill(S.msg, { url: target.href, items: data.totalIssues, types: data.totalTypes });
+        : fill(S.msg, { url: target.href, items: plural(S.items, data.totalIssues), types: plural(S.types, data.totalTypes) });
     }
     result.hidden = false;
     title.focus();
