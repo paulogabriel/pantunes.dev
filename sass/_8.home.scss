@@ -76,7 +76,8 @@ main > section[id] { scroll-margin-top: 72px; }
   line-height: 1.6;
   color: var(--ink-muted);
 
-  a { color: var(--cyan); }
+  // inline link: underlined so it does not rely on color alone (WCAG 1.4.1)
+  a { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; }
 }
 
 .work-card {
