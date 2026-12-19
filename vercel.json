@@ -3,8 +3,12 @@
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "trailingSlash": false,
+  "functions": {
+    "api/scan.js": { "maxDuration": 60 }
+  },
   "rewrites": [
     { "source": "/api/contato.php", "destination": "/api/contact" },
+    { "source": "/api/scan.php",    "destination": "/api/scan" },
     { "source": "/api/mcp.php",     "destination": "/api/mcp" }
   ],
   "headers": [

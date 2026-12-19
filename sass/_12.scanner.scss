@@ -1,0 +1,145 @@
+// ── Accessibility scanner (/scanner, /pt/scanner) ──
+
+.scan-form {
+  padding-bottom: 8px;
+
+  .field-label { margin-bottom: 2px; }
+}
+
+.scan-form-row {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+
+  input { flex: 1; min-width: 0; }
+
+  .scan-submit {
+    width: auto;
+    flex: none;
+    white-space: nowrap;
+  }
+
+  @media screen and (max-width: 560px) {
+    flex-direction: column;
+    .scan-submit { width: 100%; }
+  }
+}
+
+.scan-note {
+  margin-top: 14px;
+  font-size: 11px;
+  letter-spacing: .03em;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  max-width: 62ch;
+}
+
+.scan-status {
+  min-height: 1.5em;
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.scan-error {
+  margin-top: 16px;
+  color: var(--pink);
+  font-size: 14px;
+}
+
+.scan-result {
+  margin-top: 40px;
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+  scroll-margin-top: 24px;
+}
+
+.scan-result-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  line-height: 1.25;
+  color: var(--ink);
+  text-wrap: balance;
+
+  &:focus { outline: none; }
+  &:focus-visible { outline: 2px solid var(--cyan); outline-offset: 6px; }
+}
+
+.scan-none {
+  margin-top: 14px;
+  color: var(--ink-2);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+.scan-list {
+  list-style: none;
+  margin-top: 24px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-card);
+}
+
+.scan-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 14px 18px;
+
+  + .scan-item { border-top: 1px solid var(--border); }
+}
+
+.scan-item-title {
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.scan-item-count {
+  flex: none;
+  font-size: 13px;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.scan-more {
+  margin-top: 14px;
+  padding: 14px 18px;
+  border: 1px dashed var(--border-hov);
+  border-radius: 4px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.scan-cta {
+  margin-top: 48px;
+  padding: 28px;
+  border: 1px solid var(--border-2);
+  border-radius: 6px;
+  background: var(--bg-about);
+
+  .hg { margin: 10px 0 24px; color: var(--ink-2); line-height: 1.6; max-width: 56ch; }
+
+  .form-success { color: var(--green); }
+}
+
+.scan-cta-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -.015em;
+  color: var(--ink);
+}
+
+.scan-form .form-group input,
+.scan-cta .form-group input,
+.scan-cta .form-group textarea { font-size: 16px; } // avoids iOS zoom on focus
+
+.scan-cta textarea { min-height: 150px; resize: vertical; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-form .btn-submit { transition: none; }
+}

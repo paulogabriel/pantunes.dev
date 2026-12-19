@@ -7,6 +7,7 @@ module.exports = {
     analytics: './js/analytics.js',
     boot: './js/boot.js',
     'design-system': './js/design-system.js',
+    scanner: './js/scanner.js',
   },
   output: {
     filename: '[name].js',
