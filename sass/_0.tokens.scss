@@ -68,6 +68,16 @@
 // ── Reset ──
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+// Browser autofill paints fields light blue over the site colours. Its background can't be
+// overridden directly, so the change is delayed for ever and each field keeps its own colour.
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  transition: background-color 0s linear 600000s;
+}
+
 html, body {
   height: auto;
 }
