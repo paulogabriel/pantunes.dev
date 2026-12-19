@@ -19,6 +19,16 @@
 
 20 years building and shipping web products for organizations around the world — most recently as a Senior Front-End Developer on enterprise platforms across government, nonprofit, and membership sectors. Hands-on focus: web accessibility (WCAG 2.2 AA, ADA, Section 508).
 
+## Services
+
+- **Accessibility audit:** WCAG 2.2 AA, ADA and Section 508; automated and screen reader testing; a fix plan prioritised by impact.
+- **Remediation:** changes to the site's code (components, forms, contrast, keyboard), with manual review of the result.
+- **Drupal and WordPress:** enterprise projects, ACF to Gutenberg blocks migration, from scope to delivery.
+
+## Accessibility scanner
+
+Free, no sign-up: https://pantunes.dev/scanner (Portuguese: https://pantunes.dev/pt/scanner). It tests one public page at a time against WCAG criteria and lists the types of problem found and how many of each. An automated test finds only some of the problems and does not certify compliance.
+
 ## Skills
 
 ### Front-End
