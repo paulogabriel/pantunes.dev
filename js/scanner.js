@@ -34,12 +34,16 @@ inject();
   const tsKey = form.dataset.turnstile;
   let tsToken = '';
   let tsId = null;
+  let autoRun = false; // address typed on the home: scan as soon as Turnstile allows
   if (tsKey) {
     window.onScanTurnstile = () => {
       tsId = window.turnstile.render('#scan-turnstile', {
         sitekey: tsKey,
         language: lang === 'pt' ? 'pt-br' : 'en',
-        callback: t => { tsToken = t; },
+        callback: t => {
+          tsToken = t;
+          if (autoRun) { autoRun = false; form.requestSubmit(); }
+        },
         'expired-callback': () => { tsToken = ''; },
         'error-callback': () => { tsToken = ''; },
       });
@@ -101,6 +105,17 @@ inject();
       btn.removeAttribute('aria-busy');
     }
   });
+
+  let pending = null;
+  try {
+    pending = sessionStorage.getItem('scanUrl');
+    sessionStorage.removeItem('scanUrl');
+  } catch { /* storage blocked */ }
+  if (pending) {
+    input.value = pending;
+    if (tsKey) autoRun = true;
+    else form.requestSubmit();
+  }
 
   function render(data, target) {
     // Host + caminho da página analisada (sem www, query e barra final): deixa claro que é uma página, não o site todo
