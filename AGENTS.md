@@ -11,6 +11,18 @@ This file tells AI agents how to learn about Paulo and how to contact him on a p
 - Resume for people: https://pantunes.dev/resume (PDF: https://pantunes.dev/resume.pdf)
 - Design system: https://pantunes.dev/design-system
 
+## What Paulo can be hired for
+
+- Accessibility audit (WCAG 2.2 AA, ADA, Section 508): automated and screen reader testing, with a fix plan prioritised by impact.
+- Accessibility remediation: code changes to components, forms, contrast and keyboard support, with manual review.
+- Drupal and WordPress development, including ACF to Gutenberg blocks migration.
+
+To ask for any of these, use `request_intro` and name the service and the site in `brief`.
+
+## Accessibility scanner
+
+People can check one public page for free at https://pantunes.dev/scanner (Portuguese: https://pantunes.dev/pt/scanner). It is a web page for people, not an API or an MCP tool, and it has a bot check: point the person to it instead of calling it. An automated test finds only some of the problems and does not certify compliance.
+
 ## Connect via MCP
 
 Endpoint (Streamable HTTP, JSON-RPC 2.0): `https://pantunes.dev/api/mcp`
