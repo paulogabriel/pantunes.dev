@@ -275,11 +275,12 @@ $toc = [
           <span class="work-domain mono">sbar.com.br · WordPress</span>
           <span class="work-tag mono"><?= $L('New version in the works', 'Ganhando uma nova versão') ?></span>
           <span class="exp-tag"><?= $L('Own clients', 'Clientes próprios') ?></span>
+          <button class="motion-toggle mono" type="button"><?= $L('pause animation', 'pausar animação') ?></button>
           <a href="<?= $other ?>" class="site-nav-lang mono"><?= $pt ? 'EN' : 'PT' ?></a>
           <button class="nav-menu-btn mono" type="button">menu</button>
           <button class="nav-terminal-btn mono" type="button">&gt;help<span class="nav-caret" aria-hidden="true">|</span></button>
         </div>
-        <p class="ds-caption mono"><code>.service-link</code> · <code>.work-domain</code> · <code>.work-tag</code> · <code>.exp-tag</code> · <code>.site-nav-lang</code> · <code>.nav-menu-btn</code> · <code>.nav-terminal-btn</code></p>
+        <p class="ds-caption mono"><code>.service-link</code> · <code>.work-domain</code> · <code>.work-tag</code> · <code>.exp-tag</code> · <code>.motion-toggle</code> · <code>.site-nav-lang</code> · <code>.nav-menu-btn</code> · <code>.nav-terminal-btn</code></p>
       </div>
 
       <h3 class="ds-h3"><?= $L('Form fields', 'Campos de formulário') ?></h3>
@@ -407,7 +408,7 @@ $toc = [
             <tr><th scope="row"><?= $L('Reveal', 'Reveal') ?></th><td class="mono">opacity + translateY(8px) · .5s ease · 150–300ms stagger</td><td><?= $L('Everything visible at load', 'Tudo visível ao carregar') ?></td></tr>
             <tr><th scope="row"><?= $L('Hover lift', 'Elevação no hover') ?></th><td class="mono">translateY(-2px) · .18s</td><td><?= $L('No transition', 'Sem transição') ?></td></tr>
             <tr><th scope="row"><?= $L('Cursor blink', 'Cursor piscando') ?></th><td class="mono">1.1s step-end ∞</td><td><?= $L('Static', 'Parado') ?></td></tr>
-            <tr><th scope="row"><?= $L('Hero illustration', 'Ilustração do topo') ?></th><td class="mono">video 8s ∞ · fade 1.4s</td><td><?= $L('No fade; the video still plays', 'Sem o fade; o vídeo continua tocando') ?></td></tr>
+            <tr><th scope="row"><?= $L('Hero illustration', 'Ilustração do topo') ?></th><td class="mono">video 8s ∞ · fade 1.4s</td><td><?= $L('Starts paused; pause button always present', 'Começa parado; botão de pausa sempre presente') ?></td></tr>
             <tr><th scope="row"><?= $L('Scan spinner', 'Indicador de análise') ?></th><td class="mono">.8s linear ∞</td><td><?= $L('Static ring', 'Anel parado') ?></td></tr>
             <tr><th scope="row"><?= $L('Easing', 'Easing') ?></th><td class="mono"><code>--ease-out: cubic-bezier(0.25, 1, 0.5, 1)</code></td><td>—</td></tr>
           </tbody>
@@ -424,6 +425,7 @@ $toc = [
         <li><span class="ds-wcag mono">1.4.1</span><?= $L('Color never carries meaning alone: links inside text are underlined, and form errors and required fields are also stated in text.', 'A cor nunca carrega significado sozinha: links no meio do texto são sublinhados, e erros e campos obrigatórios também aparecem em texto.') ?></li>
         <li><span class="ds-wcag mono">2.4.7</span><?= $L('Every interactive element has a visible focus ring, 2px, in the accent of its context.', 'Todo elemento interativo tem anel de foco visível, de 2px, na cor de destaque do contexto.') ?></li>
         <li><span class="ds-wcag mono">2.4.11</span><?= $L('The sticky nav does not cover what you jump to: sections keep a 72px scroll offset.', 'O menu fixo não cobre o destino: as seções guardam 72px de folga na rolagem.') ?></li>
+        <li><span class="ds-wcag mono">2.2.2</span><?= $L('The looping hero illustration can be paused, and the choice is remembered.', 'A ilustração em loop do topo pode ser pausada, e a escolha fica salva.') ?></li>
         <li><span class="ds-wcag mono">2.3.3</span><?= $L('CSS animations and transitions, and the heading typing, stop under prefers-reduced-motion.', 'Animações e transições em CSS, e a digitação dos títulos, param com prefers-reduced-motion.') ?></li>
         <li><span class="ds-wcag mono">2.5.8</span><?= $L('Primary controls are at least 44px tall; small controls are at least 24px.', 'Controles principais têm pelo menos 44px de altura; controles pequenos, pelo menos 24px.') ?></li>
         <li><span class="ds-wcag mono">2.5.3</span><?= $L('The accessible name of a link or button contains its visible text.', 'O nome acessível de um link ou botão contém o texto visível.') ?></li>

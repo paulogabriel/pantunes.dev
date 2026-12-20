@@ -158,12 +158,37 @@
 
 .hero-copy { padding-bottom: clamp(32px, 6vw, 64px); }
 
-// The illustration fades into the hero background on every side
-.hero-video {
+.hero-media {
+  position: relative;
   align-self: end;
   justify-self: center;
   width: 100%;
   max-width: 520px;
+
+  @media screen and (max-width: 860px) { max-width: 340px; }
+}
+
+.motion-toggle {
+  position: absolute;
+  right: 0;
+  bottom: 12px;
+  min-height: 32px;
+  padding: 0 12px;
+  background: var(--bg-hero);
+  border: 1px solid var(--border-hov);
+  border-radius: 3px;
+  color: var(--ink-2);
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover { color: var(--green); border-color: var(--green); }
+  &:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+}
+
+// The illustration fades into the hero background on every side
+.hero-video {
+  display: block;
+  width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
   pointer-events: none;
@@ -172,8 +197,6 @@
   transition: opacity 1.4s ease;
 
   &.is-loaded { opacity: 1; }
-
-  @media screen and (max-width: 860px) { max-width: 340px; }
 }
 
 .hero-actions {

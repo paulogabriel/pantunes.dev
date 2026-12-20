@@ -322,6 +322,7 @@
 
   // The showcase shows components outside their page context
   .nav-menu-btn { display: block; }
+  .motion-toggle { position: static; }
   .scanner-promo { padding-block: 40px; border-radius: 6px; }
   .scan-status::before { animation: none; } // nothing loops on this page
   .article-body { border-top: 0; padding-top: 0; }

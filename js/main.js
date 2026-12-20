@@ -14,13 +14,33 @@ inject();
   document.addEventListener('pointerdown', () => root.classList.remove('kbd-nav'), true);
 })();
 
-// ── Hero video fade-in ────────────────────────────────────────────────────────
+// ── Hero video: fade-in and pause (WCAG 2.2.2) ───────────────────────────────
 (function () {
   const v = document.querySelector('.hero-video');
   if (!v) return;
+  const btn = document.querySelector('.motion-toggle');
   const show = () => v.classList.add('is-loaded');
   if (v.readyState >= 3) { requestAnimationFrame(show); }
   else { v.addEventListener('canplay', show, { once: true }); setTimeout(show, 2000); }
+
+  // The label follows what the video is really doing (autoplay can be refused)
+  const label = () => { btn.textContent = v.paused ? btn.dataset.play : btn.dataset.pause; };
+  v.addEventListener('play', label);
+  v.addEventListener('pause', label);
+  const play = () => v.play()?.catch(label);
+
+  let choice = null;
+  try { choice = localStorage.getItem('heroVideo'); } catch { /* storage blocked */ }
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  label();
+  btn.hidden = false;
+  if (choice === 'playing' || (!choice && !reduced)) play();
+
+  btn.addEventListener('click', () => {
+    const start = v.paused;
+    if (start) play(); else v.pause();
+    try { localStorage.setItem('heroVideo', start ? 'playing' : 'paused'); } catch { /* storage blocked */ }
+  });
 })();
 
 // ── Hero entrance sequence ───────────────────────────────────────────────────
