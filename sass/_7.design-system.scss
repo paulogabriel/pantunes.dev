@@ -320,9 +320,12 @@
 
   @media screen and (max-width: 560px) { padding: 20px; }
 
-  // Animated entrance states: the showcase shows the final state
-  .agent-chip { opacity: 1; margin-top: 0; }
-  .social-link { opacity: 1; transform: none; }
+  // The showcase shows components outside their page context
+  .nav-menu-btn { display: block; }
+  .scanner-promo { padding-block: 40px; border-radius: 6px; }
+  .scan-status::before { animation: none; } // nothing loops on this page
+  .article-body { border-top: 0; padding-top: 0; }
+  .article-author { margin-top: 24px; }
 }
 
 .ds-demo-row {
@@ -348,9 +351,6 @@
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
   gap: 16px;
   align-items: start;
-
-  .client-card { margin-right: 0; }
-  .client-card a { width: auto; }
 }
 
 .ds-caption {

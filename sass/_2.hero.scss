@@ -57,25 +57,6 @@
   &:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 }
 
-.status-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--green);
-}
-
-.status-dot {
-  display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 18%, transparent);
-  flex-shrink: 0;
-}
-
 .site-nav-links {
   display: flex;
   align-items: center;
@@ -299,76 +280,7 @@
   }
 }
 
-// ── Agent-ready chip ──
-
-.agent-chip {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  margin-top: 32px;
-  padding: 0 16px 0 12px;
-  background: color-mix(in srgb, var(--green) 6%, transparent);
-  border: 1px solid color-mix(in srgb, var(--green) 35%, transparent);
-  border-radius: 4px;
-  color: var(--ink);
-  font-size: 12px;
-  letter-spacing: .06em;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity .6s ease .2s, border-color .15s, background-color .15s;
-
-  .hero-sub.is-visible + & { opacity: 1; }
-
-  svg { color: var(--cyan); }
-
-  &:hover {
-    border-color: var(--green);
-    background: color-mix(in srgb, var(--green) 12%, transparent);
-  }
-  &:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
-
-  @media screen and (max-width: 500px) {
-    margin-top: 28px;
-    .agent-long { display: none; }
-  }
-}
-
-.agent-dot {
-  display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 18%, transparent);
-  animation: agent-pulse 2s ease-out infinite;
-
-  @media (prefers-reduced-motion: reduce) { animation: none; }
-}
-
-@keyframes agent-pulse {
-  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 55%, transparent); }
-  70%  { box-shadow: 0 0 0 7px transparent; }
-  100% { box-shadow: 0 0 0 0 transparent; }
-}
-
-.agent-label {
-  color: var(--green);
-  font-weight: 700;
-}
-
 // ── CTA ──
-
-.hero-cta {
-  position: relative;
-  width: 100%;
-  z-index: var(--z-nav);
-  display: flex;
-  margin-top: auto;
-  justify-content: center;
-  padding-bottom: clamp(20px, 7.14vw, 50px);
-}
 
 .btn-cta {
   opacity: 0;
