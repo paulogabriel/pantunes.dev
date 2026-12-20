@@ -112,6 +112,9 @@ $strings = $pt ? [
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <meta name="theme-color" content="#272822">
 <link rel="stylesheet" href="/dist/main.css">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2EZ35VK2T3"></script>
+  <script src="/dist/js/analytics.js"></script>
 </head>
 <body class="ds article-page scanner-page">
 
