@@ -19,6 +19,9 @@ inject();
   // Singular quando n === 1: "1 item", "2 itens"
   const plural = (forms, n) => fill(forms[n === 1 ? 0 : 1], { n: fmt(n) });
 
+  // GA4 events: counts only, never the scanned address or what was typed in the form
+  const track = (name, params) => window.gtag?.('event', name, params);
+
   function showError(msg) {
     errorEl.textContent = msg;
     errorEl.hidden = false;
@@ -76,6 +79,7 @@ inject();
     btn.disabled = true;
     btn.setAttribute('aria-busy', 'true');
     statusEl.textContent = S.scanning;
+    track('scan_start');
 
     try {
       const ctrl = new AbortController();
@@ -95,6 +99,7 @@ inject();
         showError(map[data.error] || S.errFailed);
         return;
       }
+      track('scan_complete', { issues: data.totalIssues, issue_types: data.totalTypes });
       render(data, target);
     } catch {
       statusEl.textContent = '';
@@ -244,6 +249,7 @@ inject();
         ok.setAttribute('role', 'status');
         ok.textContent = S.sent;
         contact.replaceWith(ok);
+        track('scan_contact_sent');
       } else {
         fail(data.error || S.errSend);
       }
