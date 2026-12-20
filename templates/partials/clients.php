@@ -32,7 +32,7 @@ $clients = [
           <?php if ($tag): ?><span class="work-tag mono"><?= $tag ?></span><?php endif; ?>
           <p class="hg"><?= $desc ?></p>
           <a class="service-link" href="https://<?= $domain ?>/" target="_blank" rel="noopener"
-             aria-label="<?= $L("Visit the $name site (opens in new tab)", "Ver o site $name (abre em nova aba)") ?>"><?= $L('Visit the site', 'Ver o site') ?> <span aria-hidden="true">→</span></a>
+             aria-label="<?= $L("Visit the site: $name (opens in new tab)", "Ver o site $name (abre em nova aba)") ?>"><?= $L('Visit the site', 'Ver o site') ?> <span aria-hidden="true">→</span></a>
         </div>
       </li>
       <?php endforeach; ?>
