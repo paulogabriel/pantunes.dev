@@ -8,6 +8,7 @@ define('DS_BG', ['bg-hero', 'bg-about', 'bg-card', 'bg-terminal']);
 define('DS_PAIRS', [
   'cta'         => ['accent-ink', 'accent-btn'],
   'submit'      => ['bg-hero',    'accent'],
+  'raised'      => ['ink-2',      'border-2'],
   'selection'   => ['bg-hero',    'pink'],
   'placeholder' => ['ink-muted',  'bg-card'],
   'skip'        => ['bg-hero',    'accent'],
