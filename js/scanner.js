@@ -132,16 +132,18 @@ inject();
     list.textContent = '';
 
     const empty = data.totalIssues === 0;
-    none.hidden = !empty;
+    const self = /^(www\.)?pantunes\.dev$/.test(target.hostname); // easter egg: my own site
+    none.hidden = !empty && !self;
     // Without findings there is nothing to fix: offer the manual review instead
-    $('scan-cta-title').textContent = empty ? S.ctaTitleNone : S.ctaTitle;
-    $('scan-cta-text').textContent = empty ? S.ctaTextNone : S.ctaText;
+    $('scan-cta-title').textContent = self ? S.selfCtaTitle : empty ? S.ctaTitleNone : S.ctaTitle;
+    $('scan-cta-text').textContent = self ? S.selfCtaText : empty ? S.ctaTextNone : S.ctaText;
     more.hidden = true;
 
     if (empty) {
-      title.textContent = S.noneTitle;
-      none.textContent = S.noneText;
+      title.textContent = self ? S.selfTitle : S.noneTitle;
+      none.textContent = self ? S.selfNone : S.noneText;
     } else {
+      if (self) none.textContent = S.selfFound;
       title.textContent = fill(S.summary, {
         items: plural(S.items, data.totalIssues),
         types: plural(S.types, data.totalTypes),
@@ -171,7 +173,7 @@ inject();
 
     const msg = $('scan-message');
     if (!msg.dataset.touched) {
-      msg.value = empty
+      msg.value = self ? S.selfMsg : empty
         ? fill(S.msgNone, { url: target.href })
         : fill(S.msg, { url: target.href, items: plural(S.items, data.totalIssues), types: plural(S.types, data.totalTypes) });
     }
