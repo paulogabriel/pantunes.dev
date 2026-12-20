@@ -23,8 +23,14 @@ $L  = fn(string $en, string $ptxt) => $pt ? $ptxt : $en;
         <li><strong>UTC−3</strong><?= $L('remote, US hours', 'remoto, horário dos EUA') ?></li>
       </ul>
     </div>
-    <video class="hero-video" autoplay loop muted playsinline aria-hidden="true">
-      <source src="/img/video.mp4" type="video/mp4">
-    </video>
+    <?php // No autoplay attribute: main.js starts it, so it stays still with reduced motion or after a pause ?>
+    <div class="hero-media">
+      <video class="hero-video" loop muted playsinline preload="auto" aria-hidden="true">
+        <source src="/img/video.mp4#t=0.001" type="video/mp4">
+      </video>
+      <button class="motion-toggle mono" type="button" hidden
+        data-pause="<?= $L('pause animation', 'pausar animação') ?>"
+        data-play="<?= $L('play animation', 'tocar animação') ?>"></button>
+    </div>
   </div>
 </section>
